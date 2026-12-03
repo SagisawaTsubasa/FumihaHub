@@ -90,3 +90,7 @@ python dev/test_panel.py     # L2：Playwright 冒烟 + dev/shots/ 截图（需 
 
 - P0 壳骨架（本版）
 - P1 lux_balance 页 / P2 auto_night_light 页 / P3 Stockroom 迁入 / P4 WHA 迁入
+
+## 版本历史
+
+- **V0.3.1（2026-12-04，家族 R1 修复批 F 腿 TF1+TF2）**：tokens.css 同步清单实证化——头注与 .cx-note 同步声明从「双仓」更正为**四仓在役同步面**（本仓=canonical 源+FumihaLighting+Stockroom+WHA-State-Scanner，改任一侧必须四仓逐字同步并各 bump 版本），lux_balance/auto_night_light 两份 540 行旧代副本（2026-10-14 退役）明示豁免出同步面、不得回填新代；新增 `dev/check_tokens_sync.py` 四仓 sha256+filecmp 对拍常驻门（drift 即 exit 1，每次 tokens.css 编辑后运行；四份 kit.js 附带哈希作观察面不强制同代）。壳 `_boot()` 双写判据字段 `window.FUMIHA.shellTokensHref`（唯一写者=壳，页面据此判「壳在场」）——`tokensHref` 保留为退役 lux/ANL kit 兼容载荷，任何人可写、不作判据（SR-BLUCIAN-133 R1 [1]）。门首跑绿：四份副本 sha256 d21afc29…逐字全同。

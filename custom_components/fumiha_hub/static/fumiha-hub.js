@@ -160,6 +160,14 @@ class FumihaHubPanel extends HTMLElement {
     // Pages read this when linking the stylesheet: all three shell assets
     // release together under the same ?ver= cache buster (FXH-F-004,
     // WHA-F-052 lesson).
+    // shellTokensHref is the "shell present" criterion with exactly one
+    // writer (this shell _boot) — pages must gate on it, never on
+    // tokensHref, which any page in the window can write
+    // (SR-BLUCIAN-133 R1 [1]).
+    window.FUMIHA.shellTokensHref = STATIC_BASE + "/tokens.css" + SELF_VER;
+    // shortcut: tokensHref stays a payload field for the retired lux/ANL
+    // verbatim kits (they still read it); drop this dual write once those
+    // kits are cleared out for good.
     window.FUMIHA.tokensHref = STATIC_BASE + "/tokens.css" + SELF_VER;
     kit.addTokens(root);
 
