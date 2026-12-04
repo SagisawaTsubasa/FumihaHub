@@ -85,6 +85,12 @@ def run_checks(browser, base: str) -> None:
     panel = page.locator("fumiha-hub-panel")
     panel.wait_for(state="attached")
     wait_shadow(page, '[data-stub="lux"]', "lux stub page mounts by default")
+    # SR-4B 批次B：壳 _boot 写点机械钉（判据字段单写者回归钉——删写行本断言必红；
+    # FXR2/SR R2 判断书载体；tokens link 断言依赖本字段在册）
+    shell_href = (page.evaluate("() => window.FUMIHA && window.FUMIHA.shellTokensHref") or "")
+    check("shell write-point: FUMIHA.shellTokensHref set by _boot",
+          shell_href.split("?")[0] == "/fumiha_hub/tokens.css",
+          "actual=" + shell_href)
 
     tabs = page.evaluate(
         """() => {

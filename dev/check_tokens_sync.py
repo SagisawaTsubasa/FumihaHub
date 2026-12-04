@@ -6,6 +6,7 @@ Stockroom + WHA-State-Scanner。逐份输出字节数/行数/sha256，两两 fil
 任一 drift 即 exit 1。四份 kit.js（Hub/Lighting/lux/ANL 逐字同代件）只输出
 哈希作观察面，不强制同代——退役 lux/ANL 停代是预期（判断书 TF2 §2 裁定）。
 
+其余三仓与 lux/ANL kit 按 HA_ROOT（parents[2]）sibling 布局解析，非 sibling 检出对缺席仓报 [MISSING] 并 exit 1（fail-closed）；Hub 自身两条目经 SCRIPT_REPO（parents[1]）自派生，与检出名/位置无关（FXR2 TG2）。
 运行时点：每次 tokens.css 编辑后 + 批次收口步。用法：python dev/check_tokens_sync.py
 """
 
@@ -16,9 +17,10 @@ import sys
 from pathlib import Path
 
 HA_ROOT = Path(__file__).resolve().parents[2]
+SCRIPT_REPO = Path(__file__).resolve().parents[1]  # 本脚本所在仓根，与检出名/位置无关
 
 TOKENS_CSS = {
-    "FumihaHub": HA_ROOT / "FumihaHub/custom_components/fumiha_hub/static/tokens.css",
+    "FumihaHub": SCRIPT_REPO / "custom_components/fumiha_hub/static/tokens.css",
     "FumihaLighting": HA_ROOT
     / "FumihaLighting/custom_components/fumiha_lighting/static/tokens.css",
     "Stockroom": HA_ROOT / "Stockroom/custom_components/stockroom/static/tokens.css",
@@ -28,7 +30,7 @@ TOKENS_CSS = {
 
 # 观察面（非门）：四份逐字同代 kit.js；退役 lux/ANL 停代是预期，不强制同代。
 KIT_JS = {
-    "FumihaHub": HA_ROOT / "FumihaHub/custom_components/fumiha_hub/static/kit.js",
+    "FumihaHub": SCRIPT_REPO / "custom_components/fumiha_hub/static/kit.js",
     "FumihaLighting": HA_ROOT
     / "FumihaLighting/custom_components/fumiha_lighting/static/kit.js",
     "lux_balance": HA_ROOT / "lux_balance/custom_components/lux_balance/static/kit.js",
